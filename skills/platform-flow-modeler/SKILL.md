@@ -153,4 +153,5 @@ Before finalizing, verify:
 - Route to `platform-prd-builder` when the flow model should be converted into PRD sections.
 - Route to `platform-scope-checker` when the flow reveals hidden MVP complexity or phase-boundary risk.
 - Route to `platform-prd-reviewer` when the flow model is being used as evidence for PRD readiness.
+- Route to `platform-rfc-reviewer` when an engineering RFC needs a product-lens function & logic review.
 - Route RFC-level implementation details to engineering follow-up while preserving product semantics in the flow.

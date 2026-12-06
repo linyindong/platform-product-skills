@@ -103,10 +103,10 @@ The product deputy is the entry brain; the specialists are the capabilities it c
 
 Four things make it feel less like a tool and more like a deputy:
 
-- **Install-and-go setup.** On first use it asks one thing — where to save your PRDs — and quietly sets up everything else. No config files to edit.
-- **Requirements stay separate.** When you move to a new, independent requirement it keeps it isolated so details from one PRD don't bleed into another (on Codex it can open a dedicated sub-session; on Claude Code it guides you to a fresh session and carries the context over). Related requirements can still be worked together.
-- **It remembers in two layers.** Your *style and domain* persist across everything; each *requirement* gets its own lightweight "card" that's recalled on demand — so it asks less over time and you can pick a topic back up without re-explaining.
-- **Right model for each step, to save cost.** Cheaper models for light work (summaries, routing), stronger ones where judgment matters (review, cross-system flows) — plus tight per-task context, which cuts token use further.
+- **Minimal setup.** On first use it asks one thing — where to save your PRDs (or skip to receive markdown in chat) — and sets up `~/.platform-product-deputy/` (`profile.md` + `cards/`) locally. Where local writes aren't available, it degrades cleanly to session-only mode.
+- **Requirements stay separate.** When you move to a new, independent requirement it keeps it isolated so details from one PRD don't bleed into another (on Codex it can spawn a dedicated sub-session; on Claude Code it pre-writes a topic card and guides you to a fresh session or isolated sub-agent). Related requirements can still be worked together.
+- **Two-layer local memory.** Your *style, language, and domain* live in `~/.platform-product-deputy/profile.md`; each tracked *requirement* gets its own lightweight card under `~/.platform-product-deputy/cards/` recalled on demand — never stored in this repo.
+- **Context discipline & delegation model tiers.** Tight per-task context (active brief + one card + on-demand `references/`) keeps token use lean; when delegating to sub-agents (Claude Code) or spawning sub-sessions (Codex), it recommends cheaper tiers for light work and stronger tiers for judgment-heavy reviews and flow modeling.
 
 ## The specialist skills
 
@@ -144,6 +144,10 @@ done
 Product managers, platform/fintech PMs, and internal-tool / back-office teams working on workflow, approval, configuration, risk, finance, operations, or cross-system products — anyone who wants AI to think through the product with them, not just format a document.
 
 Not built for consumer marketing copy, pure UI critique, pure engineering implementation plans, or ungrounded brainstorming.
+
+## Validation & Evals
+
+Run `bash scripts/validate-skills.sh` to verify skill frontmatter, Codex metadata, reference links, line budgets, and cross-skill routing. See [evals/benchmark-cases.md](evals/benchmark-cases.md) for the 10-case quality benchmark and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## License
 
@@ -252,10 +256,10 @@ platform-product-orchestrator，由它在背后调用各专项 skill；只有当
 
 四点让它更像"副手"而不是"工具"：
 
-- **装上即用**：首次使用只问你一件事——PRD 存哪，其余自动配好，不用改任何配置文件。
-- **不同需求互不串味**：当你转到一个新的、独立的需求，它会隔离处理，避免一个 PRD 的细节渗进另一个（Codex 上可开独立子会话；Claude Code 上引导你开新会话并把上下文带过去）。相关的需求仍可放一起做。
-- **两层记忆**：你的*风格与领域*跨一切持久；每个*需求*有一张轻量"卡"、按需唤起——所以它越用问得越少，你也能不重讲就接着做旧话题。
-- **每步配对的模型，省成本**：轻活（摘要、路由）用便宜模型，吃判断的活（评审、跨系统流程）用强模型；再加上每个任务只带精简上下文，进一步省 token。
+- **极简引导**：首次使用只问你一件事——PRD 存哪（也可跳过、直接在对话输出），并在本地自动初始化 `~/.platform-product-deputy/`（`profile.md` + `cards/`）；若环境不可写则平滑降级为单会话模式。
+- **不同需求互不串味**：当你转到一个新的、独立的需求，它会隔离处理，避免一个 PRD 的细节渗进另一个（Codex 上可开独立子会话；Claude Code 上会预写需求卡并建议开新会话或用独立子代理）。相关的需求仍可放一起做。
+- **两层本地记忆**：你的*风格、语言与领域上下文*存于 `~/.platform-product-deputy/profile.md`；每个跟踪中的*需求*在 `~/.platform-product-deputy/cards/` 下有一张按需唤起的轻量卡——全部只留本地，绝不进公开仓库。
+- **精简上下文与委派模型分层**：每个任务只携带当前 brief + 单张卡 + 按需加载的 `references/` 以减少 token 消耗；当委派子代理（Claude Code）或开子会话（Codex）时，按步骤推荐轻/中/强模型分层，评审与流程建模不降档。
 
 ## 专项 skill 一览
 
@@ -293,6 +297,10 @@ done
 产品经理、平台/金融科技 PM、中后台/内部工具团队，做审批、配置、风控、财务、运营、流程或跨系统产品的人 —— 希望 AI 和你一起把产品想透，而不只是帮你排版文档。
 
 不适合：消费品营销文案、纯 UI 视觉评审、纯工程实现方案、没有产品/系统背景的泛点子 brainstorming。
+
+## 校验与评测
+
+运行 `bash scripts/validate-skills.sh` 可自动校验所有 skill 的 frontmatter、Codex 元数据、引用文件完整性、行数预算与跨 skill 路由一致性。质量基准用例见 [evals/benchmark-cases.md](evals/benchmark-cases.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## License
 

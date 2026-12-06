@@ -107,6 +107,18 @@ Default field table:
 | Field | Type | Mandatory | Validation / Value | Owner | Consumer | Change Type | Example |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
+## Formula / Rule Logic PRD
+
+Required sections:
+
+- Background
+- Rule format
+- Field definitions (with data source & owner)
+- Processing sequence / deterministic logic
+- Examples (normal and edge cases)
+- Edge cases
+- Backward compatibility & default behavior
+
 ## Final Quality Gate
 
 Before finalizing, check:

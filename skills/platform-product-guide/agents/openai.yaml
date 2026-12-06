@@ -1,4 +1,4 @@
 interface:
   display_name: "Platform Product Guide"
-  short_description: "Route and reason through complex platform product work"
-  default_prompt: "Use $platform-product-guide to clarify direction, platform capability, ownership, flow, and next collaboration route."
+  short_description: "Frame direction, platform capability, ownership, and stakeholder projections"
+  default_prompt: "Use $platform-product-guide to frame the business problem, reusable platform capability, cross-system ownership, tradeoffs, or multi-audience projection."

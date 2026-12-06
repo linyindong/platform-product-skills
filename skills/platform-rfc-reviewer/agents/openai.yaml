@@ -1,0 +1,4 @@
+interface:
+  display_name: "Platform RFC Reviewer"
+  short_description: "Review engineering RFCs from a product function & logic lens"
+  default_prompt: "Use $platform-rfc-reviewer to review this engineering RFC for functional coverage, logic closure, failure outcomes, impact on existing behavior, and product-oriented WT review questions."

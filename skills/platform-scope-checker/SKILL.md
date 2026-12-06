@@ -5,50 +5,29 @@ description: Assess MVP scope, phase boundaries, build risk, change impact, and 
 
 # Platform Scope Checker
 
-Use this skill before drafting when the user is exploring whether a requirement belongs in the current phase.
+Decision-gate specialist for **MVP scope, phase boundaries, hidden complexity, and change impact**. Use before drafting when deciding whether a requirement belongs in the current phase, or when analyzing what an existing PRD/change actually touches.
 
 ## Operating Modes
 
 Choose one mode before answering:
 
-- MVP inclusion gate: decide whether the change belongs in the current phase.
-- Hidden complexity scan: expand a "small request" into real system, ops, and rollout impact.
-- Phase split: separate MVP, compatibility placeholder, future iteration, and out-of-scope behavior.
-- Validation gate: decide whether demand evidence is strong enough to build now.
-- Change impact review: evaluate impact across flow, data, UI, API, permissions, operations, and migration.
-
-## Step 0: Stage Detection
-
-Before giving a verdict, classify the request:
-
-- Idea / demand signal: value is plausible but evidence may be weak.
-- Scope expansion: a proposed addition may change MVP size or phase boundary.
-- "Small" change: simple wording may hide lifecycle, API, permission, data, or operations impact.
-- Platform capability decision: the change may create reusable capability or duplicate existing capability.
-- Delivery tradeoff: timeline, dependency, or rollout risk needs a phase split.
-- PRD-ready decision: scope is clear enough to route to `platform-prd-builder`.
+- **MVP inclusion gate**: decide whether the change belongs in the current phase.
+- **Hidden complexity scan**: expand a "small request" into real system, ops, and rollout impact.
+- **Phase split**: separate MVP, compatibility placeholder, future iteration, and out-of-scope behavior.
+- **Validation gate**: judge whether demand evidence is strong enough to commit build capacity.
+- **Change impact review**: evaluate impact across data, flow/state, UI, API, permissions/ownership, operations, and migration.
 
 ## When NOT to Use
 
-Do not use this skill to write the full PRD; after the scope verdict, route to `platform-prd-builder`. Do not use it as a final document review; use `platform-prd-reviewer`. If the business direction itself is unclear, route to `platform-product-guide` first.
+- Do not write the full PRD here -> hand off to `platform-prd-builder`.
+- Do not run final document readiness review -> hand off to `platform-prd-reviewer`.
+- If the business direction itself is unclear -> hand off to `platform-product-guide` first.
 
-## First Move
+## First Move: Classify & Scan Impact
 
-Do impact analysis before writing detailed PRD content.
+Identify: current-phase objective, proposed change, affected systems, config/runtime objects, UI/prototype areas, API/data fields, permissions/ownership, and ops/rollout impact.
 
-Identify:
-
-- current phase objective
-- proposed change
-- affected systems
-- affected configuration/runtime objects
-- affected UI/prototype areas
-- affected API/data fields
-- affected permissions and ownership
-- operational and rollout impact
-
-Classify the change before judging scope:
-
+Classify the change type before judging scope:
 - Field-only / enum-only change
 - API contract change
 - Flow or state transition change
@@ -57,190 +36,84 @@ Classify the change before judging scope:
 - Operational SOP / manual handling change
 - New platform capability
 
-## Build Risk Gate
-
-Before recommending inclusion, name the single biggest risk:
-
-```md
-Biggest Risk:
-Evidence:
-Verdict:
-Next Validation:
-Route To:
-```
-
-Use one verdict:
-
-- Include in MVP
-- Simplify for MVP
-- Validate first
-- Defer to future iteration
-- Add compatibility placeholder
-- Reject for this product layer
-
-For feature requests, separate demand evidence from opinions:
-
-- Weak signals: one-off ask, competitor-copy, internal anxiety, compliments
-- Stronger signals: repeated workflow blocker, revenue/retention impact, manual workaround, regulatory/ops requirement, production incident
-
-If evidence is weak but the idea may matter, recommend a low/no-build validation step before PRD drafting.
-
-For detailed verdict definitions and impact criteria, read `references/scope-decision-rubric.md` when the decision is high-stakes, cross-system, or contested.
-
-## Challenge the Build
-
-Before accepting a new build into MVP, ask whether the same business goal can be achieved by:
-
-- reusing existing capability
-- adding configuration instead of new behavior
-- narrowing supported scenarios
-- keeping rare cases manual in this phase
-- adding a future-compatible placeholder
-- validating demand before implementation
-
-If a smaller path achieves the same current-phase goal with less operational risk, recommend `Simplify for MVP`, `Validate first`, or `Add compatibility placeholder`.
-
-## Use Platform Flow Modeler When
-
-Use `platform-flow-modeler` when a proposed change may introduce new states, callbacks, retries, rollback, reconciliation, migration, manual fallback, or cross-system dependencies.
-
-Use the resulting flow model to decide whether the change should be `Include in MVP`, `Simplify for MVP`, `Validate first`, `Defer to future iteration`, `Add compatibility placeholder`, or `Reject for this product layer`.
-
 ## Small Request Expansion Check
 
-When the request sounds simple, translate it into real impact before accepting that it is small.
+Translate "simple" requests into real impact before accepting they are small:
+- "Just add a button" -> permissions, status transitions, audit logs, notifications, rollback.
+- "Just add a record" -> runtime object, retention, query permissions, export, reconciliation.
+- "Just notify another system" -> callback contract, retry, timeout, idempotency, monitoring, manual replay.
+- "Just add a config" -> lifecycle, effective time, versioning, rollback, permission, old-record behavior.
 
-Examples:
+Check for scope expansion signals: new lifecycle states, new actor/role/permission model, new runtime object or snapshot rule, new callback/retry/reconciliation path, new cross-system dependency, new tenant/portal behavior, migration requirement, multi-page prototype changes, unowned manual ops, or ambiguous source of truth.
 
-- "Just add a button" may introduce permissions, status transitions, audit logs, notifications, or rollback.
-- "Just add a record" may introduce a runtime object, retention rule, query permission, export need, or reconciliation path.
-- "Just notify another system" may introduce callback contract, retry, timeout, idempotency, monitoring, and manual replay.
-- "Just add a config" may introduce lifecycle, effective time, versioning, rollback, permission, and old-record behavior.
+Run `platform-flow-modeler` first when the change introduces new states, callbacks, retries, rollback, reconciliation, migration, or manual fallback.
 
-Ask these checks:
+## Build Risk Gate & Verdicts
 
-- Does it change any object status or lifecycle?
-- Does it create a new actor, permission, or approval responsibility?
-- Does it trigger callback, notification, audit, report, reconciliation, or manual handling?
-- Does it affect existing data, in-flight records, or downstream consumers?
-- Does it require rollback, migration, monitoring, or support SOP?
-- Can it be handled by existing capability or configuration instead of new platform behavior?
+Name the single biggest risk and separate demand evidence from opinions:
+- **Weak signals**: one-off ask, competitor copy, internal anxiety, compliments.
+- **Stronger signals**: repeated workflow blocker, revenue/retention impact, manual workaround volume, regulatory/ops requirement, production incident.
 
-## Impact Table
+Before accepting a new build into MVP, test smaller alternatives: reuse existing capability, add configuration instead of new behavior, narrow supported scenarios, keep rare cases manual (with a named owner), add a compatibility placeholder, or validate demand first.
 
-Use this format:
+Pick exactly ONE verdict (load `references/scope-decision-rubric.md` for full criteria and high-impact signals on contested or high-stakes decisions):
+- **Include in MVP**
+- **Simplify for MVP**
+- **Validate first**
+- **Defer to future iteration**
+- **Add compatibility placeholder**
+- **Reject for this product layer**
 
-```md
-## Impact Summary
-
-| Area | Impact | Reason | Recommendation |
-|---|---|---|---|
-| Data Model | Low/Medium/High |  |  |
-| Flow / State | Low/Medium/High |  |  |
-| UI / Prototype | Low/Medium/High |  |  |
-| API / Integration | Low/Medium/High |  |  |
-| Permission / Ownership | Low/Medium/High |  |  |
-| Operations / Rollout | Low/Medium/High |  |  |
-
-## Recommendation
-```
-
-## Recommendation Types
-
-Use one of these recommendations:
-
-- Include in MVP: required for production usability or logical closure.
-- Simplify for MVP: needed, but should be implemented with a narrower version.
-- Validate first: possible value, but current evidence is too weak to commit delivery capacity.
-- Defer to future iteration: useful, but creates disproportionate complexity now.
-- Add compatibility placeholder: not implemented now, but data/model naming should not block future support.
-- Reject for this product layer: belongs to another system/team or duplicates existing platform capability.
-
-## Complexity Signals
-
-Treat these as scope expansion signals:
-
-- new lifecycle/status states
-- new actor, role, or permission model
-- group/permission logic
-- new runtime object or snapshot rule
-- new callback/retry/reconciliation path
-- new cross-system dependency
-- new portal/tenant/source-system behavior
-- new migration requirement
-- prototype changes across multiple pages
-- operational manual process with no owner
-- ambiguous source of truth
-
-## MVP Boundary Rules
-
-Separate:
-
-- `In Scope`
-- `Out of Scope`
-- `Not Supported in This Phase`
-- `Future Iteration`
-
-Ask:
-
-- Is this required for MVP production usability?
-- Is it required for logical closure?
-- Does it add long-term platform complexity?
-- Can existing capability support it?
-- Can it be expressed as configuration?
-- Can it be represented by a future-compatible field/name without implementing behavior now?
-- Who owns temporary manual work if deferred?
-- Does this only update a contract, or does it introduce new flow/state/ops behavior?
-- If migration or data correction is involved, what is the validation, rollback, and completion checklist?
-
-## Output Style
-
-- Be direct and concise.
-- Give a recommendation, not only pros/cons.
-- Name the biggest risk instead of producing only a long risk inventory.
-- State what must change if included now.
-- State what remains stable if deferred.
-- Route to the next skill or artifact after the scope decision.
-- Avoid drafting detailed PRD sections until the phase decision is clear.
+Always separate: `In Scope` · `Out of Scope` · `Not Supported in This Phase` · `Future Iteration`. Whenever deferring, state what remains stable and who owns temporary manual handling.
 
 ## Output Contract
 
-Default answer shape:
+```md
+## Verdict
+<One of the 6 verdicts>
 
-1. Selected mode, when useful
-2. Verdict
-3. Biggest risk
-4. Impact summary
-5. Recommended MVP boundary
-6. Validation or simplification step
-7. What to document next, and which skill/artifact should handle it
+## Biggest Risk
+- Biggest Risk:
+- Evidence: <strong vs weak signal>
+- Next Validation / Simplification:
 
-For quick questions, keep the answer short but still include a verdict.
+## Impact Summary
+| Area | Impact | Reason | Recommendation |
+|---|---|---|---|
+| Data Model | Low/Medium/High | | |
+| Flow / State | Low/Medium/High | | |
+| UI / Prototype | Low/Medium/High | | |
+| API / Integration | Low/Medium/High | | |
+| Permission / Ownership | Low/Medium/High | | |
+| Operations / Rollout | Low/Medium/High | | |
 
-This skill should produce a decision gate, not only impact analysis.
+## Recommended MVP Boundary
+- In Scope:
+- Out of Scope:
+- Not Supported in This Phase:
+- Future Iteration:
 
-If evidence is insufficient, the output should still include a verdict such as `Validate first` plus the cheapest next validation step.
+## Next Step
+<What to document/validate next and which specialist/artifact handles it>
+```
 
-## Quality Checklist
-
-Before finalizing, verify:
-
-- [ ] The verdict is explicit.
-- [ ] The biggest risk is named.
-- [ ] Build evidence is separated from opinions.
-- [ ] Current phase and future phase are not mixed.
-- [ ] Hidden impact across data, flow, ownership, API, UI, operations, rollout, and migration is considered.
-- [ ] The next route is clear: PRD builder, operating-system framing, PRD reviewer, validation, or RFC follow-up.
+Keep short questions concise, but ALWAYS give an explicit verdict and name the biggest risk — never end with pros/cons only.
 
 ## Common Mistakes to Flag
 
-- Accepting "just add..." requests without checking lifecycle, permissions, audit, rollback, or downstream impact.
+- Accepting "just add..." asks without checking lifecycle, permissions, audit, rollback, or downstream impact.
 - Letting future-phase capability leak into MVP because examples mention it.
 - Treating weak demand signals as delivery commitments.
-- Creating one-off platform behavior for a single business exception.
-- Recommending defer without naming temporary owner or manual handling.
-- Giving pros/cons without a clear verdict.
+- Recommending defer without naming a temporary owner or manual handling.
+
+## Quality Checklist
+
+- [ ] Verdict is explicit (not pros/cons only) and single biggest risk is named.
+- [ ] Demand evidence is separated from opinions.
+- [ ] Current phase and future phase are cleanly separated; deferred manual ops have an owner.
+- [ ] Hidden impact across data, flow, ownership, API, UI, ops, rollout, and migration is covered.
+- [ ] Next handoff (`platform-prd-builder`, `platform-flow-modeler`, `platform-product-guide`, `platform-prd-reviewer`, or `platform-rfc-reviewer`) is clear.
 
 ## References
 
-- `references/scope-decision-rubric.md`: load for detailed verdict criteria, high-stakes scope decisions, or contested MVP tradeoffs.
+- `references/scope-decision-rubric.md`: detailed verdict definitions, high-impact criteria, and contested MVP tradeoff rules.

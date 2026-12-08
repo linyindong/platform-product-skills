@@ -43,6 +43,8 @@ Translate "simple" requests into real impact before accepting they are small:
 - "Just add a record" -> runtime object, retention, query permissions, export, reconciliation.
 - "Just notify another system" -> callback contract, retry, timeout, idempotency, monitoring, manual replay.
 - "Just add a config" -> lifecycle, effective time, versioning, rollback, permission, old-record behavior.
+- "Just tweak a fee / rule / partner" -> legacy/new rule coexistence, in-flight order cut-over, contract templates & dynamic fields, legal/partner review lead-time, reconciliation metric changes.
+- "Just reuse an existing partner/payment API" -> hidden side effects of the reused interface (e.g. balance/settlement triggers), data isolation & security sign-off, capped Pilot switches, independent reconciliation identifiers.
 
 Check for scope expansion signals: new lifecycle states, new actor/role/permission model, new runtime object or snapshot rule, new callback/retry/reconciliation path, new cross-system dependency, new tenant/portal behavior, migration requirement, multi-page prototype changes, unowned manual ops, or ambiguous source of truth.
 

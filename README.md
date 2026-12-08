@@ -126,6 +126,8 @@ You normally don't call these yourself. Name one (or use `/skill-name`) when you
 
 Cross-tool by design — standard `SKILL.md` format (YAML frontmatter `name` + `description` + markdown body), shared by **Codex** (`~/.codex/skills`) and **Claude Code** (`~/.claude/skills`). Also reusable in any agent that supports file-based custom skills.
 
+Works with pasted text, local Markdown/PDF, or online doc URLs — zero external tool dependencies required. When your environment already has a read-only doc CLI or MCP (such as `lark-cli`, or Notion / Confluence / Google Docs MCP), the skills automatically enrich context (body, comments, referenced parent PRDs, embedded tables/diagrams) and degrade cleanly if unavailable.
+
 Each skill folder is self-contained: `SKILL.md` is the skill (read by all tools), `references/*.md` holds detailed rubrics loaded on demand, and `agents/openai.yaml` is Codex-only UI metadata that other tools ignore. An improvement committed here reaches every tool at once.
 
 ## Updating
@@ -147,7 +149,7 @@ Not built for consumer marketing copy, pure UI critique, pure engineering implem
 
 ## Validation & Evals
 
-Run `bash scripts/validate-skills.sh` to verify skill frontmatter, Codex metadata, reference links, line budgets, and cross-skill routing. See [evals/benchmark-cases.md](evals/benchmark-cases.md) for the 10-case quality benchmark and [CHANGELOG.md](CHANGELOG.md) for release notes.
+Run `bash scripts/validate-skills.sh` to verify skill frontmatter, Codex metadata, reference links, line budgets, and cross-skill routing. See [evals/benchmark-cases.md](evals/benchmark-cases.md) for the 13-case quality benchmark and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## License
 
@@ -279,6 +281,8 @@ platform-product-orchestrator，由它在背后调用各专项 skill；只有当
 
 天生跨工具 —— 标准 `SKILL.md` 格式（YAML frontmatter `name` + `description` + markdown 正文），Codex（`~/.codex/skills`）和 Claude Code（`~/.claude/skills`）共用。也可复用于任何支持文件式自定义 skill 的 agent。
 
+输入方式零强依赖：直接粘贴文本、提供本地 Markdown/PDF 或发在线文档链接均可使用；若当前环境已配备只读文档 CLI/MCP（如 `lark-cli`、Notion / Confluence / Google Docs MCP），会自动补全完整富文档上下文（正文、未解决评论、关联母 PRD、内嵌表格/画板预览），无工具或拉取失败时 100% 优雅降级。
+
 每个 skill 文件夹自成一体：`SKILL.md` 是本体（所有工具读），`references/*.md` 是按需加载的详细 rubric，`agents/openai.yaml` 是 Codex 专用 UI 元数据、其它工具会忽略。在这里改一处，所有工具同时生效。
 
 ## 更新
@@ -300,7 +304,7 @@ done
 
 ## 校验与评测
 
-运行 `bash scripts/validate-skills.sh` 可自动校验所有 skill 的 frontmatter、Codex 元数据、引用文件完整性、行数预算与跨 skill 路由一致性。质量基准用例见 [evals/benchmark-cases.md](evals/benchmark-cases.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+运行 `bash scripts/validate-skills.sh` 可自动校验所有 skill 的 frontmatter、Codex 元数据、引用文件完整性、行数预算与跨 skill 路由一致性。质量基准用例（13 个场景）见 [evals/benchmark-cases.md](evals/benchmark-cases.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## License
 

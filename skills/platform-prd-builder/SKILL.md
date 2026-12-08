@@ -12,7 +12,7 @@ Convert rough input into structured, implementation-ready product requirements. 
 Choose the lightest mode that satisfies the request:
 
 - **Full PRD build**: complete PRD for a complex, 0-to-1, or cross-system requirement.
-- **Lean / Section build**: short feature PRD or only requested sections (scope, flow, API/data changes, rollout).
+- **Lean / Section build**: short feature PRD or only requested sections (scope, flow, API/data changes, rollout). For incremental enhancements hanging off an existing parent PRD, include a `Source in Original PRD` anchor (parent doc, exact section, and brief excerpt of the current rule) when available.
 - **Rewrite / polish**: improve structure, clarity, or wording without changing product decisions.
 - **Input normalization**: convert scattered notes into confirmed decisions, assumptions, missing decisions, and engineering-readable language before drafting.
 - **Direction alignment draft**: lightweight concept/alignment draft before expanding into a full PRD.
@@ -26,7 +26,7 @@ Choose the lightest mode that satisfies the request:
 
 ## First Move & Two-Phase Delivery
 
-Identify: business scenario, platform capability, involved systems, current-phase scope/exclusions, and the smallest sufficient artifact type (short feature PRD, full PRD, 0-to-1 platform PRD, one-page BRD, API/field change note, config UI PRD, migration PRD, formula/rule PRD, or section rewrite).
+Identify: business scenario, platform capability, involved systems, current-phase scope/exclusions, and the smallest sufficient artifact type (short feature PRD, full PRD, 0-to-1 platform PRD, one-page BRD, API/field change note, config UI PRD, migration PRD, formula/rule PRD, External Partner Onboarding & Pilot PRD, Operational / Incident Fallback SOP, Data / Report / Handoff Request, or section rewrite).
 
 - **Build challenge gate**: before drafting a heavy build, briefly check if reuse, configuration, narrower scope, temporary manual ops, or a compatibility placeholder solves the goal. If build risk is high and unsettled, route to `platform-scope-checker`.
 - **Two-phase delivery** for ambiguous, 0-to-1, or large cross-system work: produce a **Direction Alignment Draft** (problem, users/ops, capability, scope boundary, core flow, ownership, assumptions, open decisions) before expanding into the detailed PRD.
@@ -68,6 +68,7 @@ Do not force one heavy template onto every task. Load `references/prd-output-con
 - **Short Feature PRD**
 - **0-to-1 Platform PRD** (adds platform principles, config vs runtime objects, ownership/source-of-truth matrix, lifecycle/state machine, snapshot/versioning, callback/retry/idempotency semantics, audit, isolation, workspace model)
 - **Migration PRD** · **Configuration UI PRD** · **API / Data Change Note** · **Formula / Rule Logic PRD**
+- **External Partner Onboarding & Pilot PRD** · **Operational / Incident Fallback SOP** · **Data / Report / Handoff Request**
 
 ## Scenarios & Acceptance Criteria
 

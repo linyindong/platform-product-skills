@@ -28,6 +28,14 @@ On first use:
    - Confirm briefly (mention only the PRD directory; keep internal paths out of view).
 3. If the runtime has no writable filesystem (e.g. read-only or web chat), skip file creation and degrade gracefully to session-only scoping without blocking the user's request.
 
+## Document Source & Tool Compatibility
+
+Accept input from any source without requiring external tools: pasted text, local Markdown/PDF, or online document URLs (Lark/Feishu, Notion, Confluence, Google Docs, etc.).
+
+- **Optional tool-aware enrichment**: when the user shares an online doc URL and the environment already provides a matching read-only doc CLI or MCP (e.g. `lark-cli`, Notion/Confluence/Google Docs MCP), fetch full context before Digest / Impact / Review / Create — body, unresolved comments, explicitly referenced parent PRD / upstream BRD, and embedded table/board previews. If no doc tool is available or a fetch fails, degrade silently to whatever text/files the user provided; never block the workflow or require installing a tool.
+- **Parent-PRD anchoring for incremental changes**: when drafting an enhancement hanging off an existing parent PRD and the parent doc is readable, extract a `Source in Original PRD` anchor (document reference, exact section, and brief excerpt of the existing rule) before drafting the delta.
+- **Delivery compatibility**: default output remains chat Markdown or local `prd_dir` file. Syncing back to an external doc space is opt-in via `profile.md` and always requires explicit user confirmation.
+
 ## First Moves (Every User Message)
 
 1. **Load the profile layer** (`~/.platform-product-deputy/profile.md`, if present): apply language, output style, save behavior, and domain conventions. If empty, use the neutral defaults below.

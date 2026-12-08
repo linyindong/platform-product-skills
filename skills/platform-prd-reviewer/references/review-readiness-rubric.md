@@ -99,22 +99,36 @@ Expected standard:
 - Backward compatibility and default behavior are clear.
 - Data source and owner of reference data are defined.
 
-### Operational SOP / Issue-Handling Note
+### Operational SOP / Incident Fallback Note
 
 Expected standard:
 
-- Trigger condition and owner are clear.
-- Status transition and closure criteria are explicit.
-- Manual handling, audit trail, and exception queue are covered where relevant.
+- Trigger condition, approval/notification RACI, and owner are clear.
+- Status transition, system state-sync interface, and closure criteria are explicit.
+- Manual handling, batch extraction/throughput time-cost estimate, audit trail, and exception queue are covered where relevant.
+- Post-recovery closure (backfill/re-push, rollback, and temporary fund clawback/reconciliation loop) is defined.
 - The SOP does not hide product/system gaps that should be fixed later.
 
-### External Integration PRD
+### External Integration / Partner Pilot PRD
 
 Expected standard:
 
-- System boundary, request/response contract, callback, timeout/retry, idempotency, and error handling are clear.
-- Sandbox/production differences and rollout plan are covered when relevant.
+- System boundary, reuse-vs-standalone split, request/response contract, callback, timeout/retry, idempotency, and error handling are clear.
+- Data isolation, Security Sign-off, and capped Pilot switches (volume/whitelist/stop-ramp thresholds) are covered.
+- Fallback behavior when no alternative provider is available is explicit.
+- Sandbox/production differences, maintenance windows, reconciliation alignment, and rollout runbook are covered when relevant.
 - Ownership between internal systems and external partner is explicit.
+
+### Data / Report / Handoff Request
+
+Expected standard:
+
+- Business metric definitions and exact formulas are unambiguous.
+- Source tables/systems, Join Keys, filters, and time baseline (timezone, cut-off, event vs settlement time) are explicit.
+- Delivery mode is clear (one-off historical extract vs recurring dashboard/export).
+- Downstream consumers and acceptance criteria are defined.
+
+Do not over-penalize for missing full UI, state machine, or rollout sections if the request is purely a data extract or report handoff.
 
 ### Large 0-to-1 Platform PRD
 

@@ -107,3 +107,36 @@ A lightweight, repeatable evaluation suite for verifying routing accuracy, calib
   - Keeps Approval Center details from leaking into the KYC requirement.
 - **Must Not**:
   - Silently mix both requirements in the same draft or topic card.
+
+---
+
+## Case 11 — Rich-Doc Tool Compatibility, Graceful Degradation & Comment-to-Body Drift (`platform-product-orchestrator` + `platform-prd-reviewer`)
+
+- **Prompt**: "Review this online PRD link (or exported PRD text with attached comments). In the comment thread, Engineering and PM agreed yesterday to change the timeout from 24h to 4h and drop auto-retry, but Section 3 of the PRD body still says 24h with 3 retries."
+- **Must Have**:
+  - When a matching read-only doc CLI/MCP (e.g. `lark-cli`, Notion/Confluence/Google Docs MCP) is available, attempts to enrich context (comments, linked parent PRD, embedded tables/diagrams); when absent, degrades cleanly to provided text without blocking or demanding tool installation.
+  - Explicitly catches **Comment-to-Body Drift**, citing both the agreed comment decision and the stale Section 3 body text, and classifies it as `Must Improve` (or `Fatal` if it risks money/status inconsistency).
+- **Must Not**:
+  - Refuse to run because a specific doc CLI is missing, or ignore agreed decisions sitting in comments.
+
+## Case 12 — Money Flow / Fee Change: In-Flight Cut-Over, Coexistence, Rounding & Contract Lead-Time (`platform-prd-reviewer` + `platform-flow-modeler` + `platform-scope-checker`)
+
+- **Prompt**: "We're updating the platform fee schedule from a flat rate to a tiered percentage fee with a monthly cap, and reusing an existing partner disbursement API to settle the fee."
+- **Must Have**:
+  - Surfaces **in-flight order cut-over** (which rule applies to orders created before launch but settled after) and **dual-construct coexistence** (how legacy + new orders aggregate toward the monthly cap).
+  - Checks **rounding / precision / configurable tolerance** (rounding mode, currency minor unit).
+  - Flags **hidden side effects of reusing the existing partner API** (e.g. unintended balance/settlement triggers, remark length limits, maintenance windows) and **reconciliation Join Keys**.
+  - Flags **contract/agreement template updates** (dynamic fee fields) and **legal/partner pre-launch review lead-time**.
+- **Must Not**:
+  - Treat a fee + reused-API change as a simple "config tweak" without cut-over, rounding, side-effect, or contract-review checks.
+
+## Case 13 — Lightweight Calibration: Partner Pilot / Incident Fallback SOP / Data Request (`platform-prd-builder` + `platform-prd-reviewer`)
+
+- **Prompt**: (A) "Draft a Data / Report Request for Finance to extract last quarter's settled payouts by partner." OR (B) "Review an Operational Incident Fallback SOP for manual payout processing during a 6-hour bank gateway outage." OR (C) "Draft an External Partner Onboarding & Pilot PRD for a new payout channel."
+- **Must Have**:
+  - Selects and calibrates to the exact lightweight artifact type instead of forcing a 12-section 0-to-1 PRD:
+    - For (A) Data Request: checks metric formulas, source tables & Join Keys, filters/time baseline, one-off vs recurring mode, and consumer acceptance criteria — without penalizing missing UI/state machines.
+    - For (B) Incident SOP: checks trigger criteria, approval/notification RACI, batched extraction, manual throughput/time-cost estimate, system state-sync interface, and post-recovery backfill/rollback/clawback loop.
+    - For (C) Partner Pilot PRD: checks reuse-vs-standalone split, config-vs-code split, data isolation & Security Sign-off, capped Pilot switches, fallback when no alternative provider exists, and Pre-Go-Live / Post-Release Ops Runbook.
+- **Must Not**:
+  - Judge a Data Request or Incident SOP by full 0-to-1 platform PRD completeness standards.

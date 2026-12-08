@@ -2,6 +2,27 @@
 
 All notable changes to `platform-product-skills` are documented in this file.
 
+## [v2.2.0] - 2026-12-07
+
+### Added
+- **Multi-source & optional doc-tool compatibility (`platform-product-orchestrator`)**: added `Document Source & Tool Compatibility` supporting pasted text, local Markdown/PDF, and online doc URLs (Lark/Feishu, Notion, Confluence, Google Docs, etc.), with optional read-only CLI/MCP enrichment (e.g. `lark-cli`, Notion/Confluence/Google Docs MCP) and 100% graceful degradation when no doc tool is present; added `Source in Original PRD` parent-PRD anchoring for incremental enhancements.
+- **3 lightweight artifact templates (`platform-prd-builder` & `references/prd-output-contract.md`)**:
+  - `External Partner Onboarding & Pilot PRD` (reuse-vs-standalone split, config-vs-code split, data isolation & Security Sign-off, contract/recon alignment, single-provider fallback, capped Pilot switches, Ops Runbook).
+  - `Operational / Incident Fallback SOP` (trigger criteria, RACI, batched extraction, manual throughput/time-cost estimate, state-sync interface, post-recovery backfill/rollback/clawback loop).
+  - `Data / Report / Handoff Request` (metric formulas, source tables & Join Keys, filters/time baseline, one-off vs recurring delivery, acceptance criteria).
+- **On-demand specialist flow modules (`platform-flow-modeler`)**: added signal-triggered `Money Flow, Cut-over & Channel Constraints` and `Batch (Parent-Child) & Freeze / Reversal Semantics` modules (only expanded when relevant, keeping simple flows lean).
+- **Reviewer upgrades (`platform-prd-reviewer` & `references/review-readiness-rubric.md`)**:
+  - Added `Comment-to-Body Drift` check whenever comments are visible.
+  - Upgraded `Evidence Confidence & Rich-Doc Limitations` to try optional read-only doc CLI/MCP enrichment first before falling back to `Not confirmed in readable text`.
+  - Added light-triggered checks for money/settlement/fee changes, contract template & legal/partner review lead-time, minimal API null/default/legacy compatibility, and config UI frontend/backend validation symmetry.
+  - Added `Data / Report / Handoff Request` calibration standard and expanded `External Integration / Partner Pilot PRD` and `Operational SOP` rubrics.
+- **Fintech scope expansion checks (`platform-scope-checker`)**: added `"Just tweak a fee / rule / partner"` and `"Just reuse an existing partner/payment API"` to `Small Request Expansion Check`.
+- **Golden evals (`evals/benchmark-cases.md`)**: added Cases 11–13 covering rich-doc tool compatibility & comment drift, money-flow/fee cut-over & contract lead-time, and lightweight artifact calibration.
+
+### Changed
+- Added optional `Pre-Go-Live Checklist` & `Post-Release Ops Runbook` to Full PRD rollout, and `Dual-Construct Coexistence` & `Rounding / Precision / Tolerance` to Migration and Formula/Rule PRDs in `references/prd-output-contract.md`.
+- Updated `README.md` (EN & ZH) to document multi-source input compatibility and optional read-only doc CLI/MCP enrichment.
+
 ## [v2.1.0] - 2026-12-06
 
 ### Fixed

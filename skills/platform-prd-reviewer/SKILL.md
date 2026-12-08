@@ -32,6 +32,7 @@ Scan for concrete defects **inside the document itself** before applying broader
 - Status descriptions contradicting actions, buttons, editability, or lifecycle rules
 - Ambiguous field names/payload values, or duplicate/conflicting actors and owners
 - User/ops-visible behavior differing across sections
+- **Comment-to-Body Drift**: whenever comments are visible (via doc CLI/MCP, export, or pasted notes), check whether resolved/agreed changes in comments have actually been merged into the PRD body
 - Acceptance criteria failing to test the main flow or key edge cases
 
 Lead PM-facing reviews with the **top 3–5 document-specific issues**. Never give generic advice ("add source of truth / state machine / callback retry") unless tied to a concrete document location and business consequence.
@@ -48,13 +49,15 @@ For each divergence, cite both locations and recommend either **Add a mapping no
 
 ## Evidence Confidence & Rich-Doc Limitations
 
+When the input is an online doc URL and the environment already provides a matching read-only doc CLI or MCP (e.g. `lark-cli`, Notion/Confluence/Google Docs MCP), first attempt to fetch comments, embedded tables, linked parent/child docs, and diagram/image previews before assigning evidence confidence. If no doc tool exists or extraction is partial, degrade cleanly without blocking.
+
 Classify evidence before marking anything `Fatal / Blocking`:
-- **Confirmed in readable text**: directly supported by readable text or tables.
+- **Confirmed in readable text**: directly supported by readable text, tables, or fetched doc content.
 - **Seen in diagram/image**: extracted visually; note if partial extraction needs human verification.
-- **Not confirmed in readable content**: absent from text, but may exist in embedded diagrams, whiteboards, draw.io canvases, screenshots, comments, or linked docs (common in **Lark, Notion, Confluence**, etc.).
+- **Not confirmed in readable content**: absent from readable text, but may exist in unreadable embedded diagrams, whiteboards, draw.io canvases, screenshots, comments, or linked docs (common in **Lark, Notion, Confluence**, etc.).
 - **Inference**: inferred from context.
 
-Prefer **"not confirmed in readable text"** over **"not defined / missing"** when diagrams or linked visuals were not fully readable. Include a brief **Evidence note** whenever the source relies on embedded boards/diagrams and the review contains high-risk findings.
+Prefer **"not confirmed in readable text"** over **"not defined / missing"** when diagrams or linked visuals were not fully readable. Include a brief **Evidence note** whenever the source relies on unreadable embedded boards/diagrams and the review contains high-risk findings.
 
 ## Scope Priority & Main Direction Rules
 
@@ -105,8 +108,11 @@ Check proportionally to artifact size:
 - **Business & Scope**: real pain, current-phase goal, 4-bucket scope boundaries, no scope/example contradictions.
 - **Ownership & Boundaries**: explicit actors/systems, source of truth, persistence/validation/ops/callback/status owners.
 - **Flow Completeness**: main path + relevant exception/timeout/retry/rollback/reconciliation/migration/manual paths; persistence points & status transitions visible.
-- **Data & API Readiness**: config vs runtime separation, snapshot vs dynamic fields, field table completeness, downstream consumer needs (RFC items routed cleanly).
+- **Data & API Readiness**: config vs runtime separation, snapshot vs dynamic fields, field table completeness, downstream consumer needs (RFC items routed cleanly). For minimal API/field additions, verify **null/default behavior and legacy/in-flight compatibility**; for config UI PRDs, verify **frontend/backend validation symmetry**.
 - **Operational Reality**: audit logs, reconciliation, settlement timing, exception queues, manual fallback owner, rollout & migration compatibility.
+- **Light-Triggered Domain Checks** (apply ONLY when the PRD touches these areas):
+  - *Money / settlement / fee*: in-flight order cut-over, rounding/precision/tolerance, external channel limits & side effects of reused APIs, and finance reconciliation Join Keys.
+  - *Fees / contracting entity / terms / compliance*: contract/agreement template updates (including dynamic fields) and legal/partner pre-launch review lead-time.
 - **PM Accessibility**: technical gaps translated into business decisions; Must Improve items tell the PM exactly where and what to edit.
 
 ## Avoid
@@ -127,5 +133,5 @@ Check proportionally to artifact size:
 
 ## References
 
-- `references/review-readiness-rubric.md`: artifact-specific completeness standards (9 artifact types) and readiness ladder.
+- `references/review-readiness-rubric.md`: artifact-specific completeness standards (10 artifact types) and readiness ladder.
 - `references/prd-vs-rfc-boundary.md`: detailed PRD vs RFC ownership split and review phrasing guidance.

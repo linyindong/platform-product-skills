@@ -119,6 +119,22 @@ Define whether each action is supported, who can trigger it, what status changes
 
 Define how inconsistent or unresolved cases are detected, who owns manual handling, what record/audit is needed, and what completion criteria close the case.
 
+### On-Demand Specialist Modules (Expand Only When Signals Match)
+
+Do NOT bloat simple flows with these modules. Expand only when the requirement touches money/settlement/channels or parent-child batch freeze/reversal:
+
+- **Money Flow, Cut-over & Channel Constraints** (when funds, fees, settlement, or external payment/partner channels are involved):
+  - *In-flight order cut-over*: ownership of in-flight records at launch moment and fallback default for newly added routing fields.
+  - *Dual-construct coexistence*: how legacy and new rules/records aggregate caps, discounts, or statuses during transition.
+  - *External channel constraints & reused-API side effects*: remark/reference length limits, maintenance windows / dark periods, and unintended balance or settlement side effects when reusing an existing interface.
+  - *Out-of-order / contradictory callbacks*: e.g. `success` followed by `failed` — define verification, accounting reconciliation, and manual re-issue/correction closure.
+  - *Downstream finance / reconciliation handoff*: required Join Keys and advance notification of bank-statement / settlement-file format changes.
+
+- **Batch (Parent-Child) & Freeze / Reversal Semantics** (when batch parent-child orders, freezing, or post-disbursement reversal are involved):
+  - *Atomicity & ordering*: parent-child freeze/unfreeze atomicity, partial-failure rules, and transition order.
+  - *Concurrent scheduled jobs during freeze*: how background jobs (push, status polling, allocation/settlement) skip frozen records and safely resume upon unfreeze.
+  - *Post-disbursement reversal*: once funds have left the platform, explicitly decide between non-recoverable (no automated clawback) vs receivable/offset ledger entry (pending future deduction/reconciliation).
+
 ### Open Flow Questions
 
 List only decision-driving questions. Each question should name the owner or decision role when known.
